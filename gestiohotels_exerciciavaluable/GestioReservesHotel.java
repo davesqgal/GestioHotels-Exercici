@@ -29,7 +29,44 @@ public class GestioReservesHotel {
     public static void main(String[] args) {
         // TODO: bucle amb el menú de 6 opcions fins que l'usuari triï 6 (Sortir)
         System.out.println("TODO: implementa el menú i la resta de funcionalitats");
+    
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("===== Gestió de Reserves d'Hotel");
+        System.out.println("1. Reservar una habitació");
+        System.out.println("2. Alliberar una habitació");
+        System.out.println("3. Consultar disponibilitat");
+        System.out.println("4. Consultar dades d'una reserva");
+        System.out.println("5. Consultar reserves per tipus");
+        System.out.println("6. Sortir");
+        System.out.print("Seleccione una opció: ");
+
+        int opcio = 0;
+
+        while (opcio == 0) {
+            opcio = sc.nextInt();
+            
+            if (opcio < 1 || opcio > 6) {
+                System.out.print("Opcio incorrecta, trie una opció vàlida: ");
+                opcio = 0;
+            } else if (opcio == 6) {
+                System.out.println("sortint del programa...");
+            } else {
+                System.out.println("Opció correcta");
+            }
+
+        }
+        
+        
+
+
+
+
+    
+    
     }
+
+
 
     // TODO: implementa, com a mínim, aquestes funcions:
     //  inicialitzarPreus(), mostrarMenu(), gestionarOpcio(int),
