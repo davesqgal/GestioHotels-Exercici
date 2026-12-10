@@ -17,49 +17,29 @@ public class GestioReservesHotel {
     //  - Disponibilitat per tipus d'habitació
     //  - Reserves (clau = codi de reserva de 3 dígits)
 
-    
-    
+    static final int IVA = 21;
+    static final int CAPACITAT_ESTANDARD = 30;
+    static final int CAPACITAT_SUITE = 20;
+    static final int CAPACITAT_DELUXE = 10;
+
     public static HashMap<String, Double> preusHabitacions = new HashMap<>();
     public static HashMap<String, Double> preusServeis = new HashMap<>();
     public static HashMap<String, Integer> disponibilitat = new HashMap<>();
+    public static HashMap<Integer, ArrayList<String>> reserves = new HashMap<>();
     
-    public static int iva = 21;
+    public static Scanner sc = new Scanner(System.in);
     
     public static void main(String[] args) {
+
+        inicialitzarPreus();
         
-        System.out.println("TODO: implementa el menú i la resta de funcionalitats");
-    
-        Scanner sc = new Scanner(System.in);
-
         int opcio = 0;
-        int iva = 21;
-        int capacitatEstandard = 30;
-        int capacitatSuite = 20;
-        int capacitatDeluxe = 10;
-
-        HashMap<String, Integer> disponibilitat = new HashMap<>(Map.of(
-            "Estandar", 30,
-            "Suite", 20,
-            "Deluxe", 10
-            ));
-
-        HashMap<Integer, ArrayList> reserves = new HashMap<>();
-
-        while (opcio == 0) {
+    
+        while (opcio != 6) {
 
             mostrarMenu();
-
             opcio = sc.nextInt();
-            
-            if (opcio < 1 || opcio > 6) {
-                System.out.println("Opcio incorrecta, trie una opció vàlida: ");
-                opcio = 0;
-            } else if (opcio == 6) {
-                System.out.println("Sortint del programa...");
-                break;
-            } else {
-                System.out.println("Opció correcta");
-            }
+            gestionarOpcio(opcio);
 
         }    
     }
@@ -79,9 +59,9 @@ public class GestioReservesHotel {
         ));
 
         disponibilitat.putAll(Map.of(
-            "Estàndard", 30,
-            "Suite", 20,
-            "Deluxe", 10
+            "Estandard", CAPACITAT_ESTANDARD,
+            "Suite", CAPACITAT_SUITE,
+            "Deluxe", CAPACITAT_DELUXE
         ));
 
     }
@@ -97,13 +77,67 @@ public class GestioReservesHotel {
         System.out.print("Seleccione una opció: ");
     }
 
+    public static void gestionarOpcio(int opcio) {
+        switch (opcio) {
+            case 1:
+                reservarHabitacio();
+                break;
+            case 2:
+                alliberarHabitacio();
+                break;
+            case 3:
+                consultarDisponibilitat();
+                break;
+            case 4:
+                obtindreReserva();
+                break;
+            case 5:
+                obtindreReservaPerTipus();
+                break;
+            case 6:
+                System.out.println("Sortint del programa...");
+                break;
+            default:
+                System.out.println("Opció incorrecta, trie una opció vàlida.");
+            }
+    }
+
+    public static void reservarHabitacio() {
+        
+    }
+
+    public static void alliberarHabitacio() {
+        
+    }
+
+    public static void consultarDisponibilitat () {
+
+    }
+
+    public static void obtindreReserva () {
+
+    }
+
+    public static void obtindreReservaPerTipus () {
+
+    }
+
+    public static void calcularPreuTotal () {
+
+    }
+
+    public static void generarCodiReserva() {
+        int codi;
+        do {
+            codi = (int) (Math.random() * 90000) + 10000;
+        } while (reserves.containsKey(codi));
+        return codi;
+    }
     
-
-
-
     // TODO: implementa, com a mínim, aquestes funcions:
     //  inicialitzarPreus(), mostrarMenu(), gestionarOpcio(int),
     //  reservarHabitacio(), alliberarHabitacio(), consultarDisponibilitat(),
     //  obtindreReserva(), obtindreReservaPerTipus(), calcularPreuTotal(),
     //  generarCodiReserva()
+    
 }
