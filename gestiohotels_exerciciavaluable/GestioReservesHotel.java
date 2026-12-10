@@ -1,6 +1,7 @@
 package gestiohotels_exerciciavaluable;
 
 import java.util.HashMap;
+import java.util.Map;
 import java.util.Scanner;
 import java.util.ArrayList;
 
@@ -16,24 +17,46 @@ public class GestioReservesHotel {
     //  - Disponibilitat per tipus d'habitació
     //  - Reserves (clau = codi de reserva de 3 dígits)
 
+    
+    
+    public static HashMap<String, Double> preusHabitacions = new HashMap<>();
+    public static HashMap<String, Double> preusServeis = new HashMap<>();
+    public static HashMap<String, Integer> disponibilitat = new HashMap<>();
+    
+    public static int iva = 21;
+    
     public static void main(String[] args) {
-        // TODO: bucle amb el menú de 6 opcions fins que l'usuari triï 6 (Sortir)
+        
         System.out.println("TODO: implementa el menú i la resta de funcionalitats");
     
         Scanner sc = new Scanner(System.in);
 
-        menu();
-
         int opcio = 0;
+        int iva = 21;
+        int capacitatEstandard = 30;
+        int capacitatSuite = 20;
+        int capacitatDeluxe = 10;
+
+        HashMap<String, Integer> disponibilitat = new HashMap<>(Map.of(
+            "Estandar", 30,
+            "Suite", 20,
+            "Deluxe", 10
+            ));
+
+        HashMap<Integer, ArrayList> reserves = new HashMap<>();
 
         while (opcio == 0) {
+
+            mostrarMenu();
+
             opcio = sc.nextInt();
             
             if (opcio < 1 || opcio > 6) {
-                System.out.print("Opcio incorrecta, trie una opció vàlida: ");
+                System.out.println("Opcio incorrecta, trie una opció vàlida: ");
                 opcio = 0;
             } else if (opcio == 6) {
-                System.out.println("sortint del programa...");
+                System.out.println("Sortint del programa...");
+                break;
             } else {
                 System.out.println("Opció correcta");
             }
@@ -41,8 +64,30 @@ public class GestioReservesHotel {
         }    
     }
 
-    public static void menu() {
-        System.out.println("===== Gestió de Reserves d'Hotel");
+    public static void inicialitzarPreus() {
+        preusHabitacions.putAll(Map.of(
+            "Estandard", 50.0,
+            "Suite", 100.0,
+            "Deluxe", 150.0
+        ));
+
+        preusServeis.putAll(Map.of(
+            "Esmorzar", 10.0,
+            "Gimnàs", 15.0,
+            "Spa", 20.0,
+            "Piscina", 25.0
+        ));
+
+        disponibilitat.putAll(Map.of(
+            "Estàndard", 30,
+            "Suite", 20,
+            "Deluxe", 10
+        ));
+
+    }
+
+    public static void mostrarMenu() {
+        System.out.println("===== Gestió de Reserves d'Hotel =====");
         System.out.println("1. Reservar una habitació");
         System.out.println("2. Alliberar una habitació");
         System.out.println("3. Consultar disponibilitat");
@@ -51,6 +96,8 @@ public class GestioReservesHotel {
         System.out.println("6. Sortir");
         System.out.print("Seleccione una opció: ");
     }
+
+    
 
 
 
