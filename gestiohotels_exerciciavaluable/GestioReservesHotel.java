@@ -4,16 +4,6 @@ import java.util.HashMap;
 import java.util.Scanner;
 import java.util.ArrayList;
 
-/**
- * EXERCICI: Gestió de Reserves d'Hotel (Mòdul de Programació — DAM)
- *
- * Esquelet inicial. Implementa TOTA la lògica dins d'aquesta classe
- * (o en altres classes del mateix paquet, sempre que aquesta sigui la
- * classe principal amb el mètode main).
- *
- * IMPORTANT: no canvies el nom del paquet, el nom del fitxer ni el nom
- * de la classe: les proves automàtiques ho requereixen.
- */
 public class GestioReservesHotel {
 
     // TODO: constants del sistema
@@ -32,14 +22,7 @@ public class GestioReservesHotel {
     
         Scanner sc = new Scanner(System.in);
 
-        System.out.println("===== Gestió de Reserves d'Hotel");
-        System.out.println("1. Reservar una habitació");
-        System.out.println("2. Alliberar una habitació");
-        System.out.println("3. Consultar disponibilitat");
-        System.out.println("4. Consultar dades d'una reserva");
-        System.out.println("5. Consultar reserves per tipus");
-        System.out.println("6. Sortir");
-        System.out.print("Seleccione una opció: ");
+        menu();
 
         int opcio = 0;
 
@@ -55,15 +38,18 @@ public class GestioReservesHotel {
                 System.out.println("Opció correcta");
             }
 
-        }
-        
-        
+        }    
+    }
 
-
-
-
-    
-    
+    public static void menu() {
+        System.out.println("===== Gestió de Reserves d'Hotel");
+        System.out.println("1. Reservar una habitació");
+        System.out.println("2. Alliberar una habitació");
+        System.out.println("3. Consultar disponibilitat");
+        System.out.println("4. Consultar dades d'una reserva");
+        System.out.println("5. Consultar reserves per tipus");
+        System.out.println("6. Sortir");
+        System.out.print("Seleccione una opció: ");
     }
 
 
