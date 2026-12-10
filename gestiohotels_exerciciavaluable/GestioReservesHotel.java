@@ -7,16 +7,6 @@ import java.util.ArrayList;
 
 public class GestioReservesHotel {
 
-    // TODO: constants del sistema
-    //  - Capacitat inicial: Estàndard = 30, Suite = 20, Deluxe = 10
-    //  - IVA = 21 (%)
-
-    // TODO: estructures de dades (HashMap, ArrayList...) per a
-    //  - Preus habitacions: Estàndard 50€, Suite 100€, Deluxe 150€
-    //  - Preus serveis: Esmorzar 10€, Gimnàs 15€, Spa 20€, Piscina 25€
-    //  - Disponibilitat per tipus d'habitació
-    //  - Reserves (clau = codi de reserva de 3 dígits)
-
     static final int IVA = 21;
     static final int CAPACITAT_ESTANDARD = 30;
     static final int CAPACITAT_SUITE = 20;
@@ -40,13 +30,12 @@ public class GestioReservesHotel {
             mostrarMenu();
             opcio = sc.nextInt();
             gestionarOpcio(opcio);
-
         }    
     }
 
     public static void inicialitzarPreus() {
         preusHabitacions.putAll(Map.of(
-            "Estandard", 50.0,
+            "Estàndard", 50.0,
             "Suite", 100.0,
             "Deluxe", 150.0
         ));
@@ -59,7 +48,7 @@ public class GestioReservesHotel {
         ));
 
         disponibilitat.putAll(Map.of(
-            "Estandard", CAPACITAT_ESTANDARD,
+            "Estàndard", CAPACITAT_ESTANDARD,
             "Suite", CAPACITAT_SUITE,
             "Deluxe", CAPACITAT_DELUXE
         ));
@@ -104,7 +93,7 @@ public class GestioReservesHotel {
 
     public static void reservarHabitacio() {
         System.out.println("Seleccione tipus d'habitació");
-        System.out.println("1. Estandard (50€)");
+        System.out.println("1. Estàndard (50€)");
         System.out.println("2. Suite (100€)");
         System.out.println("3. Deluxe (150€)");
         System.out.println("0. Sortir");
@@ -113,7 +102,7 @@ public class GestioReservesHotel {
         if (opcio == 0) {
             return;
         } else if (opcio == 1) {
-            tipus = "Estandard";
+            tipus = "Estàndard";
         } else if (opcio == 2) {
             tipus = "Suite";
         } else if (opcio == 3) {
@@ -123,8 +112,8 @@ public class GestioReservesHotel {
             return;
         }
 
-        if (disponibilitat.get(tipus) == 0) {
-            System.out.println("No queden habitacions d'eixe tipus.");
+        if (disponibilitat.get(tipus) <= 0) {
+            System.out.println("No queden habitacions disponibles");
             return;
         }
 
@@ -157,6 +146,22 @@ public class GestioReservesHotel {
                 serveis.add(nomServei);
             }
         }
+
+        double preuTotal = calcularPreuTotal(tipus, serveis);
+        int codi = generarCodiReserva();
+
+        ArrayList<String> dadesReserva = new ArrayList <>();
+        dadesReserva.add(tipus);
+        dadesReserva.add(String.format("%.2f", preuTotal));
+        dadesReserva.addAll(serveis);
+
+        reserves.put(codi, dadesReserva);
+        disponibilitat.put(tipus, disponibilitat.get(tipus) - 1);
+
+        System.out.println("Reserva creada");
+        System.out.println("Codi de reserva: " + codi);
+        System.out.printf("Preu total. %.2f €&n", preuTotal);
+
     }
 
     public static void alliberarHabitacio() {
@@ -179,7 +184,7 @@ public class GestioReservesHotel {
     }
 
     public static void consultarDisponibilitat () {
-        int lliuresEst = disponibilitat.get("Estandard");
+        int lliuresEst = disponibilitat.get("Estàndard");
         int ocupadesEst = CAPACITAT_ESTANDARD - lliuresEst;
 
         int lliuresSuite = disponibilitat.get("Suite");
@@ -188,17 +193,74 @@ public class GestioReservesHotel {
         int lliuresDeluxe = disponibilitat.get("Deluxe");
         int ocupadesDeluxe = CAPACITAT_DELUXE - lliuresDeluxe;
 
-        System.out.println("Estandard: " + lliuresEst + " lliures, " + ocupadesEst + " ocupades."); 
+        System.out.println("Estàndard: " + lliuresEst + " lliures, " + ocupadesEst + " ocupades."); 
         System.out.println("Suite: " + lliuresSuite + " lliures, " + ocupadesSuite + " ocupades."); 
         System.out.println("Deluxe: " + lliuresDeluxe + " lliures, " + ocupadesDeluxe + " ocupades."); 
     }
 
     public static void obtindreReserva () {
+        System.out.println("Introdueix el codi de reserva: ");
+        int codi = sc.nextInt();
 
+        if (codi == 0) {
+            return;
+        }
+
+        if (reserves.containsKey(codi)) {
+            ArrayList<String> dades = reserves.get(codi);
+            System.out.println("Codi de reserva: " + codi);
+            System.out.println("Tipus d'habitació: " + dades.get(0));
+            System.out.println("Preu total: " + dades.get(1) + " €");
+
+            if (dades.size() > 2) {
+                System.out.println("Serveis: " + dades.subList(2, dades.size()));
+            } else {
+                System.out.println("Serveis: Cap");
+            }
+        } else {
+            System.out.println("Codi de reserva no trobat.");
+        }
     }
 
     public static void obtindreReservaPerTipus () {
+        System.out.println("De quies habitacions vol coneixer les reserves?");
+        System.out.println("1. Estàndard");
+        System.out.println("2. Suite");
+        System.out.println("3. Deluxe");
+        System.out.println("0. Sortir");
+        int opcio = sc.nextInt();
 
+        if (opcio == 0) {
+            System.out.println("Opció incorrecta");
+            return;
+        }
+
+        String tipusBuscat = "";
+        if (opcio == 1) {
+            tipusBuscat = "Estàndard";
+        } else if (opcio == 2) {
+            tipusBuscat = "Suite";
+        } else if (opcio == 3) {
+            tipusBuscat = "Deluxe";
+        } else {
+            return;
+        }
+
+        boolean trobada = false;
+
+        for (Map.Entry<Integer, ArrayList<String>> entrada : reserves.entrySet()) {
+            ArrayList<String> dades = entrada.getValue();
+            if (dades.get(0).equals(tipusBuscat)) {
+                trobada = true;
+                System.out.println("Codi de reserva: " + entrada.getKey() + " - Preu total: " + dades.get(1) + "€");
+                if (dades.size() > 2) {
+                    System.out.println("Serveis: " + dades.subList(2, dades.size()));
+                }
+            }
+        }
+        if (!trobada) {
+            System.out.println("No hi ha reserves d'aquest tipus.");
+        }
     }
 
     public static double calcularPreuTotal (String tipusHabitacio, ArrayList<String> serveis) {
