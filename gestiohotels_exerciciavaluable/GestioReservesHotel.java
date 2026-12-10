@@ -103,15 +103,94 @@ public class GestioReservesHotel {
     }
 
     public static void reservarHabitacio() {
-        
+        System.out.println("Seleccione tipus d'habitació");
+        System.out.println("1. Estandard (50€)");
+        System.out.println("2. Suite (100€)");
+        System.out.println("3. Deluxe (150€)");
+        System.out.println("0. Sortir");
+        int opcio = sc.nextInt();
+        String tipus;
+        if (opcio == 0) {
+            return;
+        } else if (opcio == 1) {
+            tipus = "Estandard";
+        } else if (opcio == 2) {
+            tipus = "Suite";
+        } else if (opcio == 3) {
+            tipus = "Deluxe";
+        } else {
+            System.out.println("Opció invàlida. Trie una opció vàlida.");
+            return;
+        }
+
+        if (disponibilitat.get(tipus) == 0) {
+            System.out.println("No queden habitacions d'eixe tipus.");
+            return;
+        }
+
+        ArrayList<String> serveis = new ArrayList<>();
+        int opcioServei = -1;
+
+        while (opcioServei != 0) {
+            System.out.println("Vol afegit algun servei?");
+            System.out.println("1. Esmorçar (10€)");
+            System.out.println("2. Gimnàs (15€)");
+            System.out.println("3. Spa (20€)");
+            System.out.println("4. Piscina (25€)");
+            System.out.println("0. Sortir");
+
+            String nomServei = "";
+            opcioServei = sc.nextInt();
+            if (opcioServei == 1) {
+                nomServei = "Esmorzar";
+            } else if (opcioServei == 2) {
+                nomServei = "Gimnàs";
+            } else if (opcioServei == 3) {
+                nomServei = "Spa";
+            } else if (opcioServei == 4) {
+                nomServei = "Piscina";
+            } else if (opcioServei != 0) {
+                System.out.println("Servei no vàlid");
+            }
+
+            if (!nomServei.isEmpty() && !serveis.contains(nomServei)) {
+                serveis.add(nomServei);
+            }
+        }
     }
 
     public static void alliberarHabitacio() {
-        
+        System.out.print("Introdueix el codi de reserva (0 per a sortir): ");
+        int codi = sc.nextInt();
+
+        if (codi == 0) {
+            return;
+        }
+
+        if (reserves.containsKey(codi)) {
+            String tipus = reserves.get(codi).get(0);
+            reserves.remove(codi);
+            disponibilitat.put(tipus, disponibilitat.get(tipus) + 1);
+            System.out.println("Habitacio alliberada.");
+        } else {
+            System.out.println("Codi de reserva no trobat.");
+        }
+
     }
 
     public static void consultarDisponibilitat () {
+        int lliuresEst = disponibilitat.get("Estandard");
+        int ocupadesEst = CAPACITAT_ESTANDARD - lliuresEst;
 
+        int lliuresSuite = disponibilitat.get("Suite");
+        int ocupadesSuite = CAPACITAT_SUITE - lliuresSuite;
+
+        int lliuresDeluxe = disponibilitat.get("Deluxe");
+        int ocupadesDeluxe = CAPACITAT_DELUXE - lliuresDeluxe;
+
+        System.out.println("Estandard: " + lliuresEst + " lliures, " + ocupadesEst + " ocupades."); 
+        System.out.println("Suite: " + lliuresSuite + " lliures, " + ocupadesSuite + " ocupades."); 
+        System.out.println("Deluxe: " + lliuresDeluxe + " lliures, " + ocupadesDeluxe + " ocupades."); 
     }
 
     public static void obtindreReserva () {
@@ -122,14 +201,18 @@ public class GestioReservesHotel {
 
     }
 
-    public static void calcularPreuTotal () {
-
+    public static double calcularPreuTotal (String tipusHabitacio, ArrayList<String> serveis) {
+        double total = preusHabitacions.get(tipusHabitacio);
+        for (String servei : serveis) {
+            total += preusServeis.get(servei);
+        }
+        return total * (1 + IVA / 100.0);
     }
 
-    public static void generarCodiReserva() {
+    public static int generarCodiReserva() {
         int codi;
         do {
-            codi = (int) (Math.random() * 90000) + 10000;
+            codi = (int) (Math.random() * 900) + 100;
         } while (reserves.containsKey(codi));
         return codi;
     }
